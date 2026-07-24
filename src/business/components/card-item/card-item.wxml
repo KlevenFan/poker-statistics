@@ -1,0 +1,26 @@
+<view
+  class="card-item {{owned ? 'is-owned' : 'is-empty'}} theme-{{theme}}"
+  hover-class="card-item--pressed"
+  hover-stay-time="80"
+  bindtap="onTapCard"
+>
+  <view class="card-item__corner card-item__corner--top">
+    <text class="card-item__rank">{{displayText}}</text>
+    <text wx:if="{{symbol}}" class="card-item__symbol">{{symbol}}</text>
+  </view>
+
+  <view class="card-item__center">
+    <text wx:if="{{symbol}}" class="card-item__symbol card-item__symbol--big">{{symbol}}</text>
+    <text wx:else class="card-item__rank card-item__rank--big">{{displayText}}</text>
+  </view>
+
+  <view class="card-item__corner card-item__corner--bottom">
+    <text wx:if="{{symbol}}" class="card-item__symbol">{{symbol}}</text>
+    <text class="card-item__rank">{{displayText}}</text>
+  </view>
+
+  <view class="card-item__badge">
+    <text class="card-item__badge-icon">{{owned ? '✓' : ''}}</text>
+  </view>
+</view>
+

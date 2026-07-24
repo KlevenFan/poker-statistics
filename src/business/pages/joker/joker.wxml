@@ -1,0 +1,77 @@
+<view class="joker-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar__content">
+      <view class="nav-bar__back" bindtap="onTapBack" hover-class="nav-bar__back--pressed">
+        <text class="nav-bar__back-icon">‹</text>
+      </view>
+      <view class="nav-bar__title">
+        <text class="nav-bar__name">大小王</text>
+      </view>
+      <view class="nav-bar__placeholder"></view>
+    </view>
+    <view class="nav-bar__stat">
+      <text class="nav-bar__stat-text">已拥有 {{ownedCount}}/{{totalCount}} 张</text>
+      <view class="nav-bar__stat-bar">
+        <view
+          class="nav-bar__stat-bar-inner"
+          style="width: {{totalCount === 0 ? 0 : (ownedCount / totalCount) * 100}}%;"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 大王区块：金色主题 -->
+  <view class="joker-block joker-block--gold" wx:if="{{bigJoker}}">
+    <view class="joker-block__card">
+      <card-item
+        card-id="{{bigJoker.id}}"
+        display-text="{{bigJoker.displayText}}"
+        symbol=""
+        owned="{{bigJoker.owned}}"
+        theme="gold"
+        bind:toggle="onToggleBigJoker"
+      ></card-item>
+    </view>
+    <view class="joker-block__info">
+      <text class="joker-block__title">大王</text>
+      <text class="joker-block__desc">Big Joker · 点击卡片切换拥有状态</text>
+    </view>
+  </view>
+
+  <!-- 小王区块：黑色主题 -->
+  <view class="joker-block joker-block--dark" wx:if="{{smallJoker}}">
+    <view class="joker-block__card">
+      <card-item
+        card-id="{{smallJoker.id}}"
+        display-text="{{smallJoker.displayText}}"
+        symbol=""
+        owned="{{smallJoker.owned}}"
+        theme="dark"
+        bind:toggle="onToggleSmallJoker"
+      ></card-item>
+    </view>
+    <view class="joker-block__info">
+      <text class="joker-block__title">小王</text>
+      <text class="joker-block__desc">Small Joker · 点击卡片切换拥有状态</text>
+    </view>
+  </view>
+
+  <!-- 底部占位，避免内容被 fixed 操作栏遮挡 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 右下角固定操作栏 -->
+  <view class="action-bar">
+    <view class="action-bar__btn action-bar__btn--cancel" bindtap="onTapCancel" hover-class="action-bar__btn--pressed">
+      <text>取消</text>
+    </view>
+    <view
+      class="action-bar__btn action-bar__btn--save {{isDirty ? '' : 'action-bar__btn--disabled'}}"
+      bindtap="onTapSave"
+      hover-class="action-bar__btn--pressed"
+    >
+      <text>保存</text>
+    </view>
+  </view>
+</view>
+

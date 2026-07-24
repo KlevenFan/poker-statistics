@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "business/pages/entry/entry",
+    "business/pages/suit/suit",
+    "business/pages/joker/joker",
+    "business/pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "扑克收藏统计",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6fa",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
+

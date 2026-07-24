@@ -1,0 +1,192 @@
+/**
+ * card-item.wxss
+ * 扑克牌卡片组件样式
+ *
+ * theme-{spade|heart|club|diamond} 用于花色页专属配色，
+ * theme-gold / theme-dark 用于大小王页面的专属配色。
+ */
+
+.card-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16rpx;
+  background: #ffffff;
+  border: 2rpx solid #e8e9ec;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.card-item--pressed {
+  transform: scale(0.94);
+}
+
+/* ---------- 未拥有状态：灰度、低调 ---------- */
+.card-item.is-empty {
+  background: #f2f3f5;
+  border-color: #e8e9ec;
+}
+
+.card-item.is-empty .card-item__rank,
+.card-item.is-empty .card-item__symbol {
+  color: #c2c4cc;
+}
+
+/* ---------- 已拥有状态：点亮（默认深色，具体花色主题在下方覆盖） ---------- */
+.card-item.is-owned {
+  background: #ffffff;
+  border-color: #2b2b2b;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-item.is-owned .card-item__rank,
+.card-item.is-owned .card-item__symbol {
+  color: #2b2b2b;
+}
+
+/* ---------- 角标（左上 / 右下） ---------- */
+.card-item__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.card-item__corner--top {
+  top: 10rpx;
+  left: 12rpx;
+}
+
+.card-item__corner--bottom {
+  bottom: 10rpx;
+  right: 12rpx;
+  transform: rotate(180deg);
+}
+
+.card-item__rank {
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.card-item__symbol {
+  font-size: 20rpx;
+}
+
+/* ---------- 中心大符号 ---------- */
+.card-item__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-item__symbol--big {
+  font-size: 56rpx;
+}
+
+.card-item__rank--big {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+/* ---------- 右上角已拥有勾选徽标 ---------- */
+.card-item__badge {
+  position: absolute;
+  top: -14rpx;
+  right: -14rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #2b2b2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-item.is-owned .card-item__badge {
+  transform: scale(1);
+}
+
+.card-item__badge-icon {
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- 花色主题：黑桃 / 梅花（黑色系），红心 / 方块（红色系） ---------- */
+.theme-spade.is-owned,
+.theme-club.is-owned {
+  border-color: #2b2b2b;
+}
+
+.theme-spade.is-owned .card-item__rank,
+.theme-spade.is-owned .card-item__symbol,
+.theme-club.is-owned .card-item__rank,
+.theme-club.is-owned .card-item__symbol {
+  color: #2b2b2b;
+}
+
+.theme-spade.is-owned .card-item__badge,
+.theme-club.is-owned .card-item__badge {
+  background: #2b2b2b;
+}
+
+.theme-heart.is-owned,
+.theme-diamond.is-owned {
+  border-color: #e5484d;
+}
+
+.theme-heart.is-owned .card-item__rank,
+.theme-heart.is-owned .card-item__symbol,
+.theme-diamond.is-owned .card-item__rank,
+.theme-diamond.is-owned .card-item__symbol {
+  color: #e5484d;
+}
+
+.theme-heart.is-owned .card-item__badge,
+.theme-diamond.is-owned .card-item__badge {
+  background: #e5484d;
+}
+
+/* ---------- 大王主题：金色质感 ---------- */
+.theme-gold.is-owned {
+  background: linear-gradient(135deg, #fff8e6 0%, #fff1cc 100%);
+  border-color: #d4a017;
+  box-shadow: 0 6rpx 20rpx rgba(212, 160, 23, 0.25);
+}
+
+.theme-gold.is-owned .card-item__rank,
+.theme-gold.is-owned .card-item__symbol {
+  color: #b8860b;
+}
+
+.theme-gold.is-owned .card-item__badge {
+  background: #d4a017;
+}
+
+/* ---------- 小王主题：黑色质感 ---------- */
+.theme-dark.is-owned {
+  background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+  border-color: #1a1a1a;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.theme-dark.is-owned .card-item__rank,
+.theme-dark.is-owned .card-item__symbol {
+  color: #ffffff;
+}
+
+.theme-dark.is-owned .card-item__badge {
+  background: #ffffff;
+}
+
+.theme-dark.is-owned .card-item__badge-icon {
+  color: #1a1a1a;
+}
+

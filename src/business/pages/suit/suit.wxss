@@ -1,0 +1,161 @@
+/**
+ * suit.wxss
+ * 花色详情页样式
+ */
+
+.suit-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* ---------- 自定义导航栏 ---------- */
+.nav-bar {
+  background: #ffffff;
+  border-bottom-left-radius: 32rpx;
+  border-bottom-right-radius: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  padding-bottom: 24rpx;
+}
+
+.nav-bar__content {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 20rpx;
+}
+
+.nav-bar__back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.nav-bar__back--pressed {
+  background: #f2f3f5;
+}
+
+.nav-bar__back-icon {
+  font-size: 44rpx;
+  color: #1f2329;
+  font-weight: 700;
+}
+
+.nav-bar__title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-bar__symbol {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-right: 8rpx;
+}
+
+.nav-bar__name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.nav-bar__placeholder {
+  width: 64rpx;
+}
+
+.nav-bar__stat {
+  padding: 0 32rpx;
+}
+
+.nav-bar__stat-text {
+  font-size: 24rpx;
+  color: #86909c;
+}
+
+.nav-bar__stat-bar {
+  margin-top: 12rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: #f2f3f5;
+  overflow: hidden;
+}
+
+.nav-bar__stat-bar-inner {
+  height: 100%;
+  border-radius: 5rpx;
+  background: #2b2b2b;
+  transition: width 0.25s ease;
+}
+
+.theme-heart .nav-bar__stat-bar-inner,
+.theme-diamond .nav-bar__stat-bar-inner {
+  background: #e5484d;
+}
+
+.theme-heart .nav-bar__symbol,
+.theme-diamond .nav-bar__symbol {
+  color: #e5484d;
+}
+
+/* ---------- 卡片网格 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  padding: 32rpx;
+}
+
+.card-grid__item {
+  width: 100%;
+}
+
+.bottom-placeholder {
+  height: 160rpx;
+}
+
+/* ---------- 右下角固定操作栏 ---------- */
+.action-bar {
+  position: fixed;
+  right: 32rpx;
+  bottom: 48rpx;
+  display: flex;
+  gap: 20rpx;
+  z-index: 10;
+}
+
+.action-bar__btn {
+  min-width: 140rpx;
+  height: 84rpx;
+  border-radius: 42rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.12);
+}
+
+.action-bar__btn--pressed {
+  transform: scale(0.94);
+}
+
+.action-bar__btn--cancel {
+  background: #ffffff;
+  color: #4e5969;
+}
+
+.action-bar__btn--save {
+  background: linear-gradient(135deg, #4f6ef7 0%, #6c5ce7 100%);
+  color: #ffffff;
+  padding: 0 12rpx;
+}
+
+.action-bar__btn--disabled {
+  opacity: 0.5;
+}
+

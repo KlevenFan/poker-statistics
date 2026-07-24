@@ -1,0 +1,269 @@
+/**
+ * entry.wxss
+ * 入口页样式
+ */
+
+.entry-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 顶部渐变头部 ---------- */
+.entry-header {
+  background: linear-gradient(135deg, #4f6ef7 0%, #6c5ce7 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  padding-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(79, 110, 247, 0.2);
+}
+
+.entry-header__bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  /* 右侧预留给 fixed 定位的设置按钮（无需硬编码，按钮本身已通过 fixed 避开胶囊） */
+}
+
+.entry-header__title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ---------- 设置入口按钮：fixed 定位，位置由 JS 根据胶囊按钮真实坐标动态计算 ---------- */
+.entry-settings-btn {
+  position: fixed;
+  z-index: 100;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.entry-settings-btn--pressed {
+  transform: scale(0.9) rotate(30deg);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.entry-settings-btn__icon {
+  font-size: 32rpx;
+  color: #ffffff;
+}
+
+/* ---------- 整体统计概览 ---------- */
+.overview {
+  margin: 16rpx 32rpx 0;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+}
+
+.overview__ring {
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 50%;
+  border: 10rpx solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 40rpx;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.overview__percent {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.overview__percent-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4rpx;
+}
+
+.overview__detail {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.overview__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overview__value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.overview__label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8rpx;
+}
+
+/* ---------- 分区标题 ---------- */
+.entry-section {
+  margin: 40rpx 32rpx 0;
+}
+
+.entry-section__title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #4e5969;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* ---------- 花色入口网格 ---------- */
+.suit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.suit-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease;
+  overflow: hidden;
+}
+
+.suit-card--pressed {
+  transform: scale(0.96);
+}
+
+.suit-card__symbol {
+  font-size: 48rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.suit-card__name {
+  font-size: 26rpx;
+  color: #1f2329;
+  font-weight: 600;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.suit-card__count {
+  font-size: 22rpx;
+  color: #86909c;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.suit-card__bar {
+  margin-top: 16rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #f2f3f5;
+  overflow: hidden;
+}
+
+.suit-card__bar-inner {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.25s ease;
+}
+
+.theme-spade .suit-card__symbol,
+.theme-club .suit-card__symbol {
+  color: #2b2b2b;
+}
+
+.theme-spade .suit-card__bar-inner,
+.theme-club .suit-card__bar-inner {
+  background: #2b2b2b;
+}
+
+.theme-heart .suit-card__symbol,
+.theme-diamond .suit-card__symbol {
+  color: #e5484d;
+}
+
+.theme-heart .suit-card__bar-inner,
+.theme-diamond .suit-card__bar-inner {
+  background: #e5484d;
+}
+
+/* ---------- 大小王入口 ---------- */
+.joker-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease;
+}
+
+.joker-card--pressed {
+  transform: scale(0.97);
+}
+
+.joker-card__icon-group {
+  display: flex;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.joker-card__icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.joker-card__icon--gold {
+  background: linear-gradient(135deg, #f7d774 0%, #d4a017 100%);
+  margin-right: -16rpx;
+  z-index: 1;
+}
+
+.joker-card__icon--dark {
+  background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+}
+
+.joker-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.joker-card__name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.joker-card__count {
+  font-size: 22rpx;
+  color: #86909c;
+  margin-top: 6rpx;
+}
+
+.joker-card__arrow {
+  font-size: 40rpx;
+  color: #c2c4cc;
+}
+

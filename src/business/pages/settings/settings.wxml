@@ -1,0 +1,43 @@
+<view class="settings-page">
+  <!-- 概览卡片 -->
+  <view class="overview-card">
+    <text class="overview-card__title">收藏概览</text>
+    <view class="overview-card__row">
+      <view class="overview-card__item">
+        <text class="overview-card__value">{{overall.ownedCount}}</text>
+        <text class="overview-card__label">已拥有</text>
+      </view>
+      <view class="overview-card__item">
+        <text class="overview-card__value">{{overall.restCount}}</text>
+        <text class="overview-card__label">待收集</text>
+      </view>
+      <view class="overview-card__item">
+        <text class="overview-card__value">{{overall.percent}}%</text>
+        <text class="overview-card__label">完成度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置分组：数据管理 -->
+  <view class="settings-group">
+    <text class="settings-group__title">数据管理</text>
+    <view class="settings-cell settings-cell--danger" bindtap="onTapReset" hover-class="settings-cell--pressed">
+      <text class="settings-cell__label">重置全部收藏数据</text>
+      <text class="settings-cell__arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 设置分组：关于 -->
+  <view class="settings-group">
+    <text class="settings-group__title">关于</text>
+    <view class="settings-cell">
+      <text class="settings-cell__label">扑克牌总数</text>
+      <text class="settings-cell__value">{{overall.totalCount}} 张</text>
+    </view>
+    <view class="settings-cell">
+      <text class="settings-cell__label">版本</text>
+      <text class="settings-cell__value">1.0.0</text>
+    </view>
+  </view>
+</view>
+
