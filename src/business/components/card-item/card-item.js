@@ -32,6 +32,11 @@ Component({
     theme: {
       type: String,
       value: 'normal'
+    },
+    // 是否处于黑金 / 白金特效主题下：为 true 时组件改用 --premium-* 变量与专属质感样式
+    isPremiumTheme: {
+      type: Boolean,
+      value: false
     }
   },
 

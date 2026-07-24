@@ -87,8 +87,8 @@
 .nav-bar__stat-bar-inner {
   height: 100%;
   border-radius: 5rpx;
-  background: #2b2b2b;
-  transition: width 0.25s ease;
+  background: var(--theme-primary);
+  transition: width 0.25s ease, background 0.25s ease;
 }
 
 .theme-heart .nav-bar__stat-bar-inner,
@@ -150,12 +150,112 @@
 }
 
 .action-bar__btn--save {
-  background: linear-gradient(135deg, #4f6ef7 0%, #6c5ce7 100%);
+  background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
   color: #ffffff;
   padding: 0 12rpx;
+  transition: background 0.25s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 
 .action-bar__btn--disabled {
   opacity: 0.5;
+}
+
+/* ==================== 黑金 / 白金特效主题：全区域覆盖 + 动效增强 ==================== */
+
+/* 页面主体：三段式渐变背景，避免大面积单色显得单调 */
+.suit-page--premium {
+  background: linear-gradient(180deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 60%, var(--premium-bg-from) 100%);
+}
+
+/* 导航栏：磨砂描边 + 呼吸光晕 + 流光扫过 */
+.suit-page--premium .nav-bar {
+  position: relative;
+  background: var(--premium-bg-from);
+  border-bottom: 2rpx solid var(--premium-border);
+  overflow: hidden;
+  animation: premiumFadeInUp 0.4s ease both, premiumGlowPulse 3s ease-in-out infinite;
+}
+
+.suit-page--premium .nav-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.suit-page--premium .nav-bar__name,
+.suit-page--premium .nav-bar__back-icon,
+.suit-page--premium .nav-bar__symbol {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text);
+}
+
+.suit-page--premium .nav-bar__back--pressed {
+  background: var(--premium-surface);
+}
+
+.suit-page--premium .nav-bar__stat {
+  position: relative;
+  z-index: 1;
+}
+
+.suit-page--premium .nav-bar__stat-text {
+  color: var(--premium-text-soft);
+}
+
+.suit-page--premium .nav-bar__stat-bar {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.suit-page--premium .nav-bar__stat-bar-inner {
+  background: linear-gradient(90deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+  box-shadow: 0 0 10rpx var(--premium-glow);
+}
+
+/* 卡片网格容器：整体淡入上浮，与导航栏错峰出现 */
+.suit-page--premium .card-grid {
+  animation: premiumFadeInUp 0.5s ease both;
+  animation-delay: 0.08s;
+}
+
+/* 操作栏按钮：金属质感 + 呼吸光晕 + 点击波纹反馈 */
+.suit-page--premium .action-bar__btn--save {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+  color: var(--premium-bg-from);
+  box-shadow: 0 6rpx 16rpx var(--premium-shadow);
+  animation: premiumGlowPulse 2.4s ease-in-out infinite;
+}
+
+.suit-page--premium .action-bar__btn--cancel {
+  background: var(--premium-surface);
+  color: var(--premium-text);
+  border: 2rpx solid var(--premium-border);
+  backdrop-filter: blur(12rpx);
+}
+
+/* 点击态：波纹从中心扩散，替代普通缩放，视觉反馈更炫酷 */
+.suit-page--premium .action-bar__btn--pressed {
+  transform: scale(0.94);
+}
+
+.suit-page--premium .action-bar__btn--pressed::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin: -10rpx 0 0 -10rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: premiumRipple 0.5s ease-out;
 }
 

@@ -10,6 +10,7 @@
 
 const cardRepository = require('../../../domain/poker/card-repository');
 const { SUIT_META } = require('../../../domain/poker/constants');
+const themeRepository = require('../../../domain/theme/theme-repository');
 
 Page({
   data: {
@@ -30,7 +31,10 @@ Page({
     jokerStat: {
       ownedCount: 0,
       totalCount: 2
-    }
+    },
+    // 当前换肤主题：内联 CSS 变量样式 + 是否为特效主题（黑金/白金）
+    themeStyle: '',
+    isPremiumTheme: false
   },
 
   onLoad() {
@@ -40,6 +44,18 @@ Page({
     this.setData({
       statusBarHeight,
       ...this.calcSettingsBtnRect(systemInfo, statusBarHeight)
+    });
+  },
+
+  /**
+   * 应用当前换肤主题：从 domain 层读取当前主题对应的 CSS 变量，
+   * 绑定到页面根节点的内联 style 上
+   */
+  applyTheme() {
+    const { styleText, isPremium } = themeRepository.getCurrentThemeStyleInfo();
+    this.setData({
+      themeStyle: styleText,
+      isPremiumTheme: isPremium
     });
   },
 
@@ -75,6 +91,8 @@ Page({
   onShow() {
     // 每次展示都刷新统计数据（从花色页/大小王页/设置页返回时数据可能已变化）
     this.refreshStatistics();
+    // 每次展示都重新应用主题（从设置页切换主题返回时需要立即生效）
+    this.applyTheme();
   },
 
   /**

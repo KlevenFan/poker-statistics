@@ -7,14 +7,113 @@
   min-height: 100vh;
   background: #f5f6fa;
   padding-bottom: 40rpx;
+  transition: background 0.3s ease;
 }
 
-/* ---------- 顶部渐变头部 ---------- */
+/* ---------- 顶部渐变头部（跟随主题变量） ---------- */
 .entry-header {
-  background: linear-gradient(135deg, #4f6ef7 0%, #6c5ce7 100%);
+  background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
   border-radius: 0 0 40rpx 40rpx;
   padding-bottom: 40rpx;
-  box-shadow: 0 8rpx 24rpx rgba(79, 110, 247, 0.2);
+  box-shadow: 0 8rpx 24rpx var(--theme-shadow);
+  transition: background 0.25s ease;
+}
+
+/* ==================== 黑金 / 白金特效主题：全区域覆盖 + 动效增强 ==================== */
+
+/* 页面主体背景改为特效渐变，避免露出默认灰底，并叠加进入过渡动画 */
+.entry-page--premium {
+  background: linear-gradient(180deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 65%, var(--premium-bg-from) 100%);
+}
+
+.entry-page--premium .entry-header,
+.entry-page--premium .entry-section {
+  animation: premiumFadeInUp 0.45s ease both;
+}
+
+.entry-page--premium .entry-section:nth-child(3) {
+  animation-delay: 0.06s;
+}
+
+.entry-page--premium .entry-section:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+/* 头部：改用特效变量 + 磨砂描边 + 光晕呼吸动画 */
+.entry-page--premium .entry-header {
+  position: relative;
+  background: linear-gradient(135deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 100%);
+  box-shadow: 0 8rpx 24rpx var(--premium-shadow);
+  border: 2rpx solid var(--premium-border);
+  border-top: none;
+  overflow: hidden;
+  animation: premiumFadeInUp 0.45s ease both, premiumGlowPulse 3s ease-in-out infinite;
+}
+
+/* 头部流光扫过装饰层：斜向高光条循环扫过头部区域 */
+.entry-page--premium .entry-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.entry-page--premium .entry-header__title,
+.entry-page--premium .overview__percent,
+.entry-page--premium .overview__value {
+  color: var(--premium-text);
+}
+
+.entry-page--premium .overview__percent-label,
+.entry-page--premium .overview__label {
+  color: var(--premium-text-soft);
+}
+
+.entry-page--premium .overview__ring {
+  border-color: var(--premium-primary);
+  background: var(--premium-surface);
+  backdrop-filter: blur(12rpx);
+  animation: premiumBorderGlow 2.4s ease-in-out infinite;
+}
+
+.entry-page--premium .overview {
+  position: relative;
+  z-index: 1;
+  background: var(--premium-surface);
+  border: 2rpx solid var(--premium-border);
+  backdrop-filter: blur(16rpx);
+}
+
+.entry-page--premium .entry-header__bar {
+  position: relative;
+  z-index: 1;
+}
+
+/* 分区标题跟随特效文字色，避免在深色/浅色背景下对比度失衡 */
+.entry-page--premium .entry-section__title {
+  color: var(--premium-text-soft);
+}
+
+/* 设置入口按钮：特效主题下改用金属质感描边 + 呼吸光晕 */
+.entry-page--premium .entry-settings-btn {
+  background: var(--premium-surface);
+  border: 2rpx solid var(--premium-border);
+  backdrop-filter: blur(10rpx);
+  animation: premiumGlowPulse 3s ease-in-out infinite;
+}
+
+.entry-page--premium .entry-settings-btn__icon {
+  color: var(--premium-text);
+}
+
+.entry-page--premium .entry-settings-btn--pressed {
+  background: var(--premium-surface);
+  transform: scale(0.9) rotate(30deg);
 }
 
 .entry-header__bar {
@@ -144,6 +243,114 @@
 
 .suit-card--pressed {
   transform: scale(0.96);
+}
+
+.entry-page--premium .suit-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 100%);
+  border: 2rpx solid var(--premium-border);
+  box-shadow: 0 4rpx 16rpx var(--premium-shadow);
+  overflow: hidden;
+}
+
+/* 花色卡片流光扫过装饰层，逐个错峰播放，避免 4 张卡片动画完全同步显得呆板 */
+.entry-page--premium .suit-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.entry-page--premium .suit-card:nth-child(2)::after {
+  animation-delay: 0.4s;
+}
+
+.entry-page--premium .suit-card:nth-child(3)::after {
+  animation-delay: 0.8s;
+}
+
+.entry-page--premium .suit-card:nth-child(4)::after {
+  animation-delay: 1.2s;
+}
+
+.entry-page--premium .suit-card__symbol {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-primary);
+}
+
+.entry-page--premium .suit-card__name {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text);
+}
+
+.entry-page--premium .suit-card__count {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text-soft);
+}
+
+.entry-page--premium .suit-card__bar {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.entry-page--premium .suit-card__bar-inner {
+  background: linear-gradient(90deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+}
+
+/* ---------- 大小王入口：特效主题下改用金属质感 + 流光装饰 ---------- */
+.entry-page--premium .joker-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 100%);
+  border: 2rpx solid var(--premium-border);
+  box-shadow: 0 4rpx 16rpx var(--premium-shadow);
+  overflow: hidden;
+}
+
+.entry-page--premium .joker-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.entry-page--premium .joker-card__icon--gold,
+.entry-page--premium .joker-card__icon--dark {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+  box-shadow: 0 0 12rpx var(--premium-glow);
+}
+
+.entry-page--premium .joker-card__name {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text);
+}
+
+.entry-page--premium .joker-card__count {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text-soft);
+}
+
+.entry-page--premium .joker-card__arrow {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text-soft);
 }
 
 .suit-card__symbol {

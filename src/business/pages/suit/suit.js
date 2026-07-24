@@ -11,6 +11,7 @@
 
 const cardRepository = require('../../../domain/poker/card-repository');
 const { SUIT_META } = require('../../../domain/poker/constants');
+const themeRepository = require('../../../domain/theme/theme-repository');
 
 Page({
   data: {
@@ -21,7 +22,10 @@ Page({
     cards: [],
     ownedCount: 0,
     totalCount: 0,
-    isDirty: false
+    isDirty: false,
+    // 当前换肤主题：内联 CSS 变量样式 + 是否为特效主题（黑金/白金）
+    themeStyle: '',
+    isPremiumTheme: false
   },
 
   // 保存进入页面时的初始状态快照，用于「取消」时还原
@@ -46,6 +50,19 @@ Page({
     });
 
     this.loadCards();
+    this.applyTheme();
+  },
+
+  /**
+   * 应用当前换肤主题：从 domain 层读取当前主题对应的 CSS 变量，
+   * 绑定到页面根节点的内联 style 上
+   */
+  applyTheme() {
+    const { styleText, isPremium } = themeRepository.getCurrentThemeStyleInfo();
+    this.setData({
+      themeStyle: styleText,
+      isPremiumTheme: isPremium
+    });
   },
 
   /**

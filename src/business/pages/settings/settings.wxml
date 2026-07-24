@@ -1,4 +1,4 @@
-<view class="settings-page">
+<view class="settings-page {{isPremiumTheme ? 'settings-page--premium' : ''}}" style="{{themeStyle}}">
   <!-- 概览卡片 -->
   <view class="overview-card">
     <text class="overview-card__title">收藏概览</text>
@@ -14,6 +14,57 @@
       <view class="overview-card__item">
         <text class="overview-card__value">{{overall.percent}}%</text>
         <text class="overview-card__label">完成度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置分组：换肤主题 -->
+  <view class="settings-group">
+    <text class="settings-group__title">换肤主题</text>
+
+    <!-- 基础主题：红/绿/蓝/粉，简约配色，点击直接切换 -->
+    <view class="theme-grid">
+      <view
+        wx:for="{{themeOptions}}"
+        wx:for-item="theme"
+        wx:key="theme"
+        wx:if="{{theme.group === 'base'}}"
+        class="theme-card theme-card--{{theme.theme}} {{theme.isActive ? 'theme-card--active' : ''}}"
+        data-theme="{{theme.theme}}"
+        data-unlocked="{{theme.isUnlocked}}"
+        bindtap="onTapTheme"
+        hover-class="theme-card--pressed"
+      >
+        <view class="theme-card__swatch"></view>
+        <text class="theme-card__name">{{theme.name}}</text>
+        <text class="theme-card__desc">{{theme.desc}}</text>
+        <view class="theme-card__check" wx:if="{{theme.isActive}}">✓</view>
+      </view>
+    </view>
+
+    <!-- 特效主题：黑金/白金，需 CDKey 兑换解锁 -->
+    <view class="premium-list">
+      <view
+        wx:for="{{themeOptions}}"
+        wx:for-item="theme"
+        wx:key="theme"
+        wx:if="{{theme.group === 'premium'}}"
+        class="premium-card premium-card--{{theme.theme}} {{theme.isActive ? 'premium-card--active' : ''}} {{theme.isUnlocked ? '' : 'premium-card--locked'}}"
+        data-theme="{{theme.theme}}"
+        data-unlocked="{{theme.isUnlocked}}"
+        bindtap="onTapTheme"
+        hover-class="premium-card--pressed"
+      >
+        <view class="premium-card__glow"></view>
+        <view class="premium-card__info">
+          <text class="premium-card__name">{{theme.name}}</text>
+          <text class="premium-card__desc">{{theme.desc}}</text>
+        </view>
+        <view class="premium-card__status">
+          <text wx:if="{{theme.isActive}}" class="premium-card__tag premium-card__tag--active">使用中</text>
+          <text wx:elif="{{theme.isUnlocked}}" class="premium-card__tag">点击启用</text>
+          <text wx:else class="premium-card__tag premium-card__tag--locked">🔒 兑换解锁</text>
+        </view>
       </view>
     </view>
   </view>
@@ -37,6 +88,29 @@
     <view class="settings-cell">
       <text class="settings-cell__label">版本</text>
       <text class="settings-cell__value">1.0.0</text>
+    </view>
+  </view>
+
+  <!-- CDKey 兑换弹窗 -->
+  <view class="cdkey-modal" wx:if="{{cdkeyModalVisible}}" bindtap="onCloseCdkeyModal">
+    <view class="cdkey-modal__panel" catchtap="onStopPropagation">
+      <text class="cdkey-modal__title">兑换炫彩主题</text>
+      <text class="cdkey-modal__desc">黑金 / 白金为付费炫酷皮肤，输入正确的兑换码即可永久解锁。</text>
+      <input
+        class="cdkey-modal__input"
+        placeholder="请输入兑换码"
+        maxlength="32"
+        value="{{cdkeyInput}}"
+        bindinput="onCdkeyInput"
+      />
+      <view class="cdkey-modal__actions">
+        <view class="cdkey-modal__btn cdkey-modal__btn--cancel" bindtap="onCloseCdkeyModal" hover-class="cdkey-modal__btn--pressed">
+          <text>取消</text>
+        </view>
+        <view class="cdkey-modal__btn cdkey-modal__btn--confirm" bindtap="onSubmitCdkey" hover-class="cdkey-modal__btn--pressed">
+          <text>立即兑换</text>
+        </view>
+      </view>
     </view>
   </view>
 </view>

@@ -1,4 +1,4 @@
-<view class="joker-page">
+<view class="joker-page {{isPremiumTheme ? 'joker-page--premium' : ''}}" style="{{themeStyle}}">
   <!-- 自定义导航栏 -->
   <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
     <view class="nav-bar__content">
@@ -30,6 +30,7 @@
         symbol=""
         owned="{{bigJoker.owned}}"
         theme="gold"
+        is-premium-theme="{{isPremiumTheme}}"
         bind:toggle="onToggleBigJoker"
       ></card-item>
     </view>
@@ -48,6 +49,7 @@
         symbol=""
         owned="{{smallJoker.owned}}"
         theme="dark"
+        is-premium-theme="{{isPremiumTheme}}"
         bind:toggle="onToggleSmallJoker"
       ></card-item>
     </view>

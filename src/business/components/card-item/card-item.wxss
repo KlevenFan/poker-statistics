@@ -51,6 +51,7 @@
 /* ---------- 角标（左上 / 右下） ---------- */
 .card-item__corner {
   position: absolute;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,6 +80,8 @@
 
 /* ---------- 中心大符号 ---------- */
 .card-item__center {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,5 +191,67 @@
 
 .theme-dark.is-owned .card-item__badge-icon {
   color: #1a1a1a;
+}
+
+/* ==================== 黑金 / 白金特效主题：整卡片改用 --premium-* 变量 ==================== */
+
+/* 未拥有状态：无论花色/大小王主题，统一改为半透明磨砂质感的暗底/亮底占位样式 */
+.card-item.is-premium.is-empty {
+  background: var(--premium-surface);
+  border-color: var(--premium-border);
+  backdrop-filter: blur(10rpx);
+}
+
+.card-item.is-premium.is-empty .card-item__rank,
+.card-item.is-premium.is-empty .card-item__symbol {
+  color: var(--premium-text-soft);
+}
+
+/* 已拥有状态：统一改用特效变量渲染，覆盖原本按花色/gold/dark 区分的配色 */
+.card-item.is-premium.is-owned {
+  position: relative;
+  background: linear-gradient(135deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 100%);
+  border-color: var(--premium-primary);
+  box-shadow: 0 6rpx 20rpx var(--premium-shadow);
+  animation: premiumGlowPulse 2.6s ease-in-out infinite;
+}
+
+.card-item.is-premium.is-owned .card-item__rank,
+.card-item.is-premium.is-owned .card-item__symbol {
+  color: var(--premium-text);
+}
+
+.card-item.is-premium.is-owned .card-item__badge {
+  background: linear-gradient(135deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+}
+
+.card-item.is-premium.is-owned .card-item__badge-icon {
+  color: var(--premium-bg-from);
+}
+
+/* 流光扫过装饰层：斜向高光条循环从左至右扫过卡面，模拟金属打磨 / 钻石切割反光 */
+.card-item__premium-sweep {
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow) 50%, transparent 100%);
+  animation: premiumSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 闪烁高光点：右上角一枚呼吸式闪烁的小光点，模拟金粉 / 钻石碎光 */
+.card-item__sparkle {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--premium-sparkle);
+  box-shadow: 0 0 12rpx 2rpx var(--premium-sparkle);
+  animation: premiumSparkleBlink 1.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
 }
 

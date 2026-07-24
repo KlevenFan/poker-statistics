@@ -1,6 +1,12 @@
 /**
  * app.wxss
- * 全局样式：基础重置 + 全局可复用的原子样式
+ * 全局样式：基础重置 + 全局可复用的原子样式 + 换肤主题 CSS 变量默认值
+ *
+ * 主题变量说明（详见 domain/theme）：
+ *   --theme-*    基础主题（红/绿/蓝/粉）变量，风格简约低饱和
+ *   --premium-*  特效主题（黑金/白金）变量，需 CDKey 兑换解锁后使用
+ * 页面根节点会在 onShow 时通过 domain/theme 计算出的内联样式覆盖以下默认值，
+ * 这里的默认值仅作为兜底（如首次渲染变量尚未注入时）。
  */
 
 page {
@@ -9,6 +15,99 @@ page {
   background-color: #f5f6fa;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
   color: #1f2329;
+
+  /* ---------- 基础主题变量默认值（雾蓝） ---------- */
+  --theme-primary: #6f92c9;
+  --theme-primary-dark: #5578ad;
+  --theme-accent: #6a8bc2;
+  --theme-soft-bg: #edf1f9;
+  --theme-shadow: rgba(111, 146, 201, 0.22);
+
+  /* ---------- 特效主题变量默认值（黑金） ---------- */
+  --premium-bg-from: #2b2b2b;
+  --premium-bg-to: #0d0d0d;
+  --premium-primary: #d4a017;
+  --premium-primary-dark: #b8860b;
+  --premium-text: #f7d774;
+  --premium-text-soft: rgba(247, 215, 116, 0.65);
+  --premium-border: rgba(212, 160, 23, 0.5);
+  --premium-shadow: rgba(212, 160, 23, 0.35);
+  --premium-surface: rgba(255, 255, 255, 0.06);
+  --premium-glow: rgba(247, 215, 116, 0.55);
+  --premium-glow-soft: rgba(212, 160, 23, 0.18);
+  --premium-sparkle: #fff3c4;
+}
+
+/**
+ * ==================== 黑金 / 白金特效主题：全局动效 keyframes ====================
+ * 以下动画在各页面的 .xxx-page--premium 修饰类下配合使用，实现：
+ *   premiumSweep    流光扫过（斜向高光条循环滚动，模拟金属/钻石反光）
+ *   premiumGlowPulse 光晕呼吸脉冲（阴影/边框颜色明暗交替）
+ *   premiumFadeInUp  页面内容进入时的上浮淡入过渡
+ *   premiumSparkle   闪烁高光点（钻石碎光 / 金粉闪烁）
+ *   premiumRipple    点击反馈波纹扩散
+ */
+@keyframes premiumSweep {
+  0% {
+    transform: translateX(-120%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-15deg);
+  }
+}
+
+@keyframes premiumGlowPulse {
+  0%,
+  100% {
+    box-shadow: 0 8rpx 24rpx var(--premium-shadow);
+  }
+  50% {
+    box-shadow: 0 8rpx 36rpx var(--premium-glow);
+  }
+}
+
+@keyframes premiumFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes premiumSparkleBlink {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes premiumRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes premiumBorderGlow {
+  0%,
+  100% {
+    border-color: var(--premium-border);
+  }
+  50% {
+    border-color: var(--premium-primary);
+  }
 }
 
 view,

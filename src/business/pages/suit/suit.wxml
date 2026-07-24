@@ -1,4 +1,4 @@
-<view class="suit-page theme-{{suit}}">
+<view class="suit-page theme-{{suit}} {{isPremiumTheme ? 'suit-page--premium' : ''}}" style="{{themeStyle}}">
   <!-- 自定义导航栏 -->
   <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
     <view class="nav-bar__content">
@@ -33,6 +33,7 @@
       symbol="{{suitSymbol}}"
       owned="{{item.owned}}"
       theme="{{suit}}"
+      is-premium-theme="{{isPremiumTheme}}"
       bind:toggle="onToggleCard"
     ></card-item>
   </view>

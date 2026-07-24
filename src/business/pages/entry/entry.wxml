@@ -1,4 +1,4 @@
-<view class="entry-page">
+<view class="entry-page {{isPremiumTheme ? 'entry-page--premium' : ''}}" style="{{themeStyle}}">
   <!-- 设置入口：fixed 定位，基于胶囊按钮真实位置动态计算，放置在胶囊左侧并保留间距 -->
   <view
     class="entry-settings-btn"

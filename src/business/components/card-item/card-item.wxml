@@ -1,9 +1,14 @@
 <view
-  class="card-item {{owned ? 'is-owned' : 'is-empty'}} theme-{{theme}}"
+  class="card-item {{owned ? 'is-owned' : 'is-empty'}} theme-{{theme}} {{isPremiumTheme ? 'is-premium' : ''}}"
   hover-class="card-item--pressed"
   hover-stay-time="80"
   bindtap="onTapCard"
 >
+  <!-- 特效主题下：已拥有的卡片叠加流光扫过装饰层，模拟金属/钻石反光 -->
+  <view wx:if="{{isPremiumTheme && owned}}" class="card-item__premium-sweep"></view>
+  <!-- 特效主题下：已拥有的卡片右上角追加一枚闪烁高光点 -->
+  <view wx:if="{{isPremiumTheme && owned}}" class="card-item__sparkle"></view>
+
   <view class="card-item__corner card-item__corner--top">
     <text class="card-item__rank">{{displayText}}</text>
     <text wx:if="{{symbol}}" class="card-item__symbol">{{symbol}}</text>

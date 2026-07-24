@@ -178,12 +178,145 @@
 }
 
 .action-bar__btn--save {
-  background: linear-gradient(135deg, #4f6ef7 0%, #6c5ce7 100%);
+  background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
   color: #ffffff;
   padding: 0 12rpx;
+  transition: background 0.25s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 
 .action-bar__btn--disabled {
   opacity: 0.5;
+}
+
+/* ==================== 黑金 / 白金特效主题：全区域覆盖 + 动效增强 ==================== */
+
+.joker-page--premium {
+  background: linear-gradient(180deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 60%, var(--premium-bg-from) 100%);
+}
+
+.joker-page--premium .nav-bar {
+  position: relative;
+  background: var(--premium-bg-from);
+  border-bottom: 2rpx solid var(--premium-border);
+  overflow: hidden;
+  animation: premiumFadeInUp 0.4s ease both, premiumGlowPulse 3s ease-in-out infinite;
+}
+
+.joker-page--premium .nav-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.joker-page--premium .nav-bar__name,
+.joker-page--premium .nav-bar__back-icon {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text);
+}
+
+.joker-page--premium .nav-bar__back--pressed {
+  background: var(--premium-surface);
+}
+
+.joker-page--premium .nav-bar__stat {
+  position: relative;
+  z-index: 1;
+}
+
+.joker-page--premium .nav-bar__stat-text {
+  color: var(--premium-text-soft);
+}
+
+.joker-page--premium .nav-bar__stat-bar {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.joker-page--premium .nav-bar__stat-bar-inner {
+  background: linear-gradient(90deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+  box-shadow: 0 0 10rpx var(--premium-glow);
+}
+
+/* 大王 / 小王展示区块：特效主题下统一改用特效变量渲染，并叠加流光 + 错峰进入动画 */
+.joker-page--premium .joker-block {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--premium-bg-from) 0%, var(--premium-bg-to) 100%);
+  border: 2rpx solid var(--premium-border);
+  box-shadow: 0 4rpx 16rpx var(--premium-shadow);
+  animation: premiumFadeInUp 0.45s ease both;
+}
+
+.joker-page--premium .joker-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--premium-glow-soft) 50%, transparent 100%);
+  animation: premiumSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.joker-page--premium .joker-block:nth-of-type(3) {
+  animation-delay: 0.1s;
+}
+
+.joker-page--premium .joker-block__card,
+.joker-page--premium .joker-block__info {
+  position: relative;
+  z-index: 1;
+}
+
+.joker-page--premium .joker-block__title {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text);
+}
+
+.joker-page--premium .joker-block__desc {
+  position: relative;
+  z-index: 1;
+  color: var(--premium-text-soft);
+}
+
+.joker-page--premium .action-bar__btn--save {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--premium-primary) 0%, var(--premium-primary-dark) 100%);
+  color: var(--premium-bg-from);
+  box-shadow: 0 6rpx 16rpx var(--premium-shadow);
+  animation: premiumGlowPulse 2.4s ease-in-out infinite;
+}
+
+.joker-page--premium .action-bar__btn--cancel {
+  background: var(--premium-surface);
+  color: var(--premium-text);
+  border: 2rpx solid var(--premium-border);
+  backdrop-filter: blur(12rpx);
+}
+
+.joker-page--premium .action-bar__btn--pressed {
+  transform: scale(0.94);
+}
+
+.joker-page--premium .action-bar__btn--pressed::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin: -10rpx 0 0 -10rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: premiumRipple 0.5s ease-out;
 }
 
